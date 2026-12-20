@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /nanotmpl
+    schedule:
+      interval: weekly
+    ignore:
+      # The library targets Java 8 and CI tests on JDK 8, so keep plugins that still run on Java 8.
+      - dependency-name: "org.apache.maven.plugins:*"
+        update-types: [ "version-update:semver-major" ]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
